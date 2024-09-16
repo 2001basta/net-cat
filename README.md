@@ -1,69 +1,91 @@
-TCPChat
-TCPChat is a Go-based implementation of a simple chat system using a Server-Client architecture, inspired by the NetCat utility. This project creates a group chat where multiple clients can connect to a server, send messages, and receive updates in real-time.
-
+net-cat
 Objectives
-The goal of this project is to recreate the functionalities of NetCat in a chat application that supports the following features:
+This project consists on recreating the NetCat in a Server-Client Architecture that can run in a server mode on a specified port listening for incoming connections, and it can be used in client mode, trying to connect to a specified port and transmitting information to the server.
 
-TCP Connection: Establish a TCP connection between a server and multiple clients (one-to-many relationship).
-Client Naming: Each client must provide a unique name upon connection.
-Connection Control: The server should manage a maximum of 10 concurrent connections.
-Message Handling: Clients can send messages that are timestamped and prefixed with the sender's name.
-Message Synchronization: New clients joining the chat should receive all previous messages.
-Join/Leave Notifications: The server should notify all clients when a new client joins or when a client leaves.
-Non-Empty Messages: Empty messages should not be broadcasted to other clients.
-Default Port: If no port is specified, the application defaults to port 8989.
-Requirements
-Language: Go
-Concurrency: Utilize Go-routines for handling concurrent connections.
-Synchronization: Use channels or mutexes to manage concurrent access and communication.
-Error Handling: Properly handle errors on both server and client sides.
-Testing: Implement unit tests for both server and client functionalities.
-Good Practices: Follow Go best practices for clean and maintainable code.
-Installation
-Clone the Repository:
+NetCat, nc system command, is a command-line utility that reads and writes data across network connections using TCP or UDP. It is used for anything involving TCP, UDP, or UNIX-domain sockets, it is able to open TCP connections, send UDP packages, listen on arbitrary TCP and UDP ports and many more.
 
+To see more information about NetCat inspect the manual man nc.
 
+Your project must work in a similar way that the original NetCat works, in other words, you must create a group chat. The project must have the following features :
 
-git clone https://github.com/yourusername/TCPChat.git
-cd TCPChat
-Build the Project:
+TCP connection between server and multiple clients (relation of 1 to many).
+A name requirement to the client.
+Control connections quantity.
+Clients must be able to send messages to the chat.
+Do not broadcast EMPTY messages from a client.
+Messages sent, must be identified by the time that was sent and the user name of who sent the message, example : [2020-01-20 15:48:41][client.name]:[client.message]
+If a Client joins the chat, all the previous messages sent to the chat must be uploaded to the new Client.
+If a Client connects to the server, the rest of the Clients must be informed by the server that the Client joined the group.
+If a Client exits the chat, the rest of the Clients must be informed by the server that the Client left.
+All Clients must receive the messages sent by other Clients.
+If a Client leaves the chat, the rest of the Clients must not disconnect.
+If there is no port specified, then set as default the port 8989. Otherwise, program must respond with usage message: [USAGE]: ./TCPChat $port
+Instructions
+Your project must be written in Go
 
+Start TCP server, listen and accept connections
 
+Your project must have Go-routines
 
-go build
+Your project must have channels or Mutexes
+
+Maximum 10 connections
+
+The code must respect the good practices
+
+It is recommended to have test files for unit testing both the server connection and the client.
+
+You have to be able to handle the errors from server side and client side
+
+Allowed Packages
+io
+log
+os
+fmt
+net
+sync
+time
+bufio
+errors
+strings
+reflect
 Usage
-Start the Server:
+$ go run .
+Listening on the port :8989
+$ go run . 2525
+Listening on the port :2525
+$ go run . 2525 localhost
+[USAGE]: ./TCPChat $port
+$
+You should answer the client with a linux logo and ask for their name, when connection is received
+$ nc $IP $port
+Welcome to TCP-Chat!
+         _nnnn_
+        dGGGGMMb
+       @p~qp~~qMb
+       M|@||@) M|
+       @,----.JM|
+      JS^\__/  qKL
+     dZP        qKRb
+    dZP          qKKb
+   fZP            SMMb
+   HZM            MMMM
+   FqM            MMMM
+ __| ".        |\dS"qML
+ |    `.       | `' \Zq
+_)      \.___.,|     .'
+\____   )MMMMMP|   .'
+     `-'       `--'
+[ENTER YOUR NAME]:
+Accept connection with non-empty name
+The client :
 
-
-
-go run . [port]
-If no port is specified, the server will listen on port 8989.
-Connect Clients:
-
-
-
-nc [server_ip] [port]
-Upon connection, the client will be greeted with a Linux logo and prompted to enter their name.
-Client Interaction:
-
-Clients can send messages, and they will be displayed to all connected clients in the format:
-
-
-[YYYY-MM-DD HH:MM:SS][client.name]:[client.message]
-Messages are timestamped and include the sender’s name.
-Join/Leave Notifications:
-
-When a client joins or leaves, the server will notify all other connected clients.
-Example
+$ nc $IP $port
 Server:
-
-
 
 $ go run . 2525
 Listening on the port :2525
-Client 1 (Yenlik):
-
-
+Client1 (Yenlik):
 
 $ nc localhost 2525
 Welcome to TCP-Chat!
@@ -86,11 +108,26 @@ _)      \.___.,|     .'
 [ENTER YOUR NAME]: Yenlik
 [2020-01-20 16:03:43][Yenlik]:hello
 [2020-01-20 16:03:46][Yenlik]:How are you?
-Client 2 (Lee):
-
-
+[2020-01-20 16:04:10][Yenlik]:
+Lee has joined our chat...
+[2020-01-20 16:04:15][Yenlik]:
+[2020-01-20 16:04:32][Lee]:Hi everyone!
+[2020-01-20 16:04:32][Yenlik]:
+[2020-01-20 16:04:35][Lee]:How are you?
+[2020-01-20 16:04:35][Yenlik]:great, and you?
+[2020-01-20 16:04:41][Yenlik]:
+[2020-01-20 16:04:44][Lee]:good!
+[2020-01-20 16:04:44][Yenlik]:
+[2020-01-20 16:04:50][Lee]:alright, see ya!
+[2020-01-20 16:04:50][Yenlik]:bye-bye!
+[2020-01-20 16:04:57][Yenlik]:
+Lee has left our chat...
+[2020-01-20 16:04:59][Yenlik]:
+Client2 (Lee):
 
 $ nc localhost 2525
+Yenliks-MacBook-Air:simpleTCPChat ybokina$ nc localhost 2525
+Yenliks-MacBook-Air:simpleTCPChat ybokina$ nc localhost 2525
 Welcome to TCP-Chat!
          _nnnn_
         dGGGGMMb
@@ -109,32 +146,14 @@ _)      \.___.,|     .'
 \____   )MMMMMP|   .'
      `-'       `--'
 [ENTER YOUR NAME]: Lee
-Messages exchanged:
-
-
-
 [2020-01-20 16:03:43][Yenlik]:hello
 [2020-01-20 16:03:46][Yenlik]:How are you?
 [2020-01-20 16:04:15][Lee]:Hi everyone!
 [2020-01-20 16:04:32][Lee]:How are you?
-Allowed Packages
-io
-log
-os
-fmt
-net
-sync
-time
-bufio
-errors
-strings
-reflect
-Contributing
-Contributions are welcome! Please submit a pull request or open an issue if you encounter any problems or have suggestions for improvements.
-
-License
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-Acknowledgements
-Inspired by NetCat and its functionalities.
-Special thanks to the Go community for their support and libraries.
+[2020-01-20 16:04:35][Lee]:
+[2020-01-20 16:04:41][Yenlik]:great, and you?
+[2020-01-20 16:04:41][Lee]:good!
+[2020-01-20 16:04:44][Lee]:alright, see ya!
+[2020-01-20 16:04:50][Lee]:
+[2020-01-20 16:04:57][Yenlik]:bye-bye!
+[2020-01-20 16:04:57][Lee]:^C
