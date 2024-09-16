@@ -23,8 +23,8 @@ Good Practices: Follow Go best practices for clean and maintainable code.
 #### Clone the Repository:
 
 ```bash
-git clone https://github.com/yourusername/TCPChat.git
-cd TCPChat
+git clone https://learn.zone01oujda.ma/git/oelhaouc/net-cat.git
+cd net-cat
 ```
 Build the Project:
 
@@ -83,12 +83,29 @@ _)      \.___.,|     .'
 [ENTER YOUR NAME]: Yenlik
 [2020-01-20 16:03:43][Yenlik]:hello
 [2020-01-20 16:03:46][Yenlik]:How are you?
+[2020-01-20 16:04:10][Yenlik]:
+Lee has joined our chat...
+[2020-01-20 16:04:15][Yenlik]:
+[2020-01-20 16:04:32][Lee]:Hi everyone!
+[2020-01-20 16:04:32][Yenlik]:
+[2020-01-20 16:04:35][Lee]:How are you?
+[2020-01-20 16:04:35][Yenlik]:great, and you?
+[2020-01-20 16:04:41][Yenlik]:
+[2020-01-20 16:04:44][Lee]:good!
+[2020-01-20 16:04:44][Yenlik]:
+[2020-01-20 16:04:50][Lee]:alright, see ya!
+[2020-01-20 16:04:50][Yenlik]:bye-bye!
+[2020-01-20 16:04:57][Yenlik]:
+Lee has left our chat...
+[2020-01-20 16:04:59][Yenlik]:
 ```
 Client 2 (Lee):
 
 
 ```bash
 $ nc localhost 2525
+Yenliks-MacBook-Air:simpleTCPChat ybokina$ nc localhost 2525
+Yenliks-MacBook-Air:simpleTCPChat ybokina$ nc localhost 2525
 Welcome to TCP-Chat!
          _nnnn_
         dGGGGMMb
@@ -107,31 +124,18 @@ _)      \.___.,|     .'
 \____   )MMMMMP|   .'
      `-'       `--'
 [ENTER YOUR NAME]: Lee
-```
-Messages exchanged:
-```less
 [2020-01-20 16:03:43][Yenlik]:hello
 [2020-01-20 16:03:46][Yenlik]:How are you?
 [2020-01-20 16:04:15][Lee]:Hi everyone!
 [2020-01-20 16:04:32][Lee]:How are you?
+[2020-01-20 16:04:35][Lee]:
+[2020-01-20 16:04:41][Yenlik]:great, and you?
+[2020-01-20 16:04:41][Lee]:good!
+[2020-01-20 16:04:44][Lee]:alright, see ya!
+[2020-01-20 16:04:50][Lee]:
+[2020-01-20 16:04:57][Yenlik]:bye-bye!
+[2020-01-20 16:04:57][Lee]:^C
 ```
-Allowed Packages
-io
-log
-os
-fmt
-net
-sync
-time
-bufio
-errors
-strings
-reflect
-Contributing
-Contributions are welcome! Please submit a pull request or open an issue if you encounter any problems or have suggestions for improvements.
-
-###### License
-This project is licensed under the MIT License - see the LICENSE file for details.
 
 #### Acknowledgements
 Inspired by NetCat and its functionalities.
