@@ -26,9 +26,7 @@ func Broadcast(message, color string, sender net.Conn) {
 
 func SendAllMessages(message []string, conn net.Conn) {
 	for _, msg := range messages {
-		formattedMessage := fmt.Sprintf("%s", msg)
-
-		_, err := conn.Write([]byte(formattedMessage))
+		_, err := conn.Write([]byte(msg))
 		if err != nil {
 			log.Printf("Failed to write to connection: %v", err)
 		}

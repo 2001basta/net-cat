@@ -44,12 +44,17 @@ func HandleConnection(conn net.Conn) {
 		}
 
 		message = strings.TrimSpace(message)
-		if message != "" && CheckInput([]byte(message)) {
+		if message != "" && CheckInput([]byte(message)) && len(message) <= 200 {
 			formattedMessage := forma + message + "\n"
 			mu.Lock()
 			messages = append(messages, clientColors[conn]+formattedMessage+reset)
 			mu.Unlock()
 			Broadcast(clientColors[conn]+formattedMessage+reset, clientColors[conn], conn)
+		} else {
+			conn.Write([]byte(red + "Error: The message you provided is invalid.\n" +
+				"1. Message cannot be empty.\n" +
+				"2. Message contains invalid characters. Please ensure it only includes allowed characters.\n" +
+				"3. Message must be less than 100 characters long.\n" + reset))
 		}
 	}
 }
