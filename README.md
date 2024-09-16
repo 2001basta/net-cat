@@ -1,7 +1,7 @@
-TCPChat
+# TCPChat
 TCPChat is a Go-based implementation of a simple chat system using a Server-Client architecture, inspired by the NetCat utility. This project creates a group chat where multiple clients can connect to a server, send messages, and receive updates in real-time.
 
-Objectives
+## Objectives
 The goal of this project is to recreate the functionalities of NetCat in a chat application that supports the following features:
 
 TCP Connection: Establish a TCP connection between a server and multiple clients (one-to-many relationship).
@@ -19,8 +19,8 @@ Synchronization: Use channels or mutexes to manage concurrent access and communi
 Error Handling: Properly handle errors on both server and client sides.
 Testing: Implement unit tests for both server and client functionalities.
 Good Practices: Follow Go best practices for clean and maintainable code.
-Installation
-Clone the Repository:
+### Installation
+#### Clone the Repository:
 
 ```bash
 git clone https://github.com/yourusername/TCPChat.git
@@ -53,7 +53,7 @@ Messages are timestamped and include the sender’s name.
 Join/Leave Notifications:
 
 When a client joins or leaves, the server will notify all other connected clients.
-Example
+##### Example
 Server:
 
 ```bash
@@ -110,7 +110,6 @@ _)      \.___.,|     .'
 ```
 Messages exchanged:
 ```less
-Copy code
 [2020-01-20 16:03:43][Yenlik]:hello
 [2020-01-20 16:03:46][Yenlik]:How are you?
 [2020-01-20 16:04:15][Lee]:Hi everyone!
@@ -131,9 +130,9 @@ reflect
 Contributing
 Contributions are welcome! Please submit a pull request or open an issue if you encounter any problems or have suggestions for improvements.
 
-License
+###### License
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-Acknowledgements
+#### Acknowledgements
 Inspired by NetCat and its functionalities.
 Special thanks to the Go community for their support and libraries.
