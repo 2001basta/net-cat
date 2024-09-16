@@ -39,7 +39,7 @@ func HandleConnection(conn net.Conn) {
 		conn.Write([]byte(forma))
 		message, err := bufio.NewReader(conn).ReadString('\n')
 		if err != nil {
-			fmt.Printf("Client [%s] disconnected\n", name)
+			fmt.Printf(yellow + "Client [%s] disconnected\n" + yellow, name)
 			return
 		}
 

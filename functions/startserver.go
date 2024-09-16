@@ -24,8 +24,8 @@ func StartServer(port string) {
 		mu.Lock()
 		if len(clients) >= 10 {
 			mu.Unlock()
-			fmt.Println("\033[91mMaximum connections reached. Rejecting new connection.\033[0m")
-			conn.Write([]byte("\033[91mServer is at full capacity. Please try again later.\033[0m\n"))
+			fmt.Println(red + "Maximum connections reached. Rejecting new connection." + red)
+			conn.Write([]byte(red + "Server is at full capacity. Please try again later.\n" + red))
 			conn.Close()
 			continue
 		}
