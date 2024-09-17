@@ -29,13 +29,13 @@ cd net-cat
 Build the Project:
 
 ```bash
-go build
+go build -o TCPchat
 ```
 Usage
 Start the Server:
 
 ```bash
-go run . [port]
+./TCPchat [port]
 ```
 If no port is specified, the server will listen on port 8989.
 Connect Clients:
@@ -57,7 +57,7 @@ When a client joins or leaves, the server will notify all other connected client
 Server:
 
 ```bash
-$ go run . 2525
+$ ./TCPchat 2525
 Listening on the port :2525
 ```
 Client 1 (Yenlik):

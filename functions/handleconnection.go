@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"net"
+	"os"
 	"strings"
 	"time"
 )
@@ -11,16 +12,14 @@ import (
 func HandleConnection(conn net.Conn) {
 	defer DeleteClients(conn)
 
-	welcomeMessage, err := ReadWelcomeMessage()
+	data, err := os.ReadFile("welcome.txt")
 	if err != nil {
-		conn.Write([]byte("Error reading welcome message.\n"))
 		return
 	}
-	conn.Write([]byte(welcomeMessage))
+	conn.Write([]byte(data))
 
 	name, err := CheckName(conn)
 	if err != nil {
-		fmt.Println(err)
 		return
 	}
 
@@ -31,7 +30,7 @@ func HandleConnection(conn net.Conn) {
 	clientColors[conn] = color
 	mu.Unlock()
 
-	Broadcast(fmt.Sprintf("%s has joined the chat...\n", name), color, conn)
+	Broadcast(name+" has joined the chat...\n", color, conn)
 	SendAllMessages(messages, conn)
 
 	for {
@@ -39,7 +38,6 @@ func HandleConnection(conn net.Conn) {
 		conn.Write([]byte(forma))
 		message, err := bufio.NewReader(conn).ReadString('\n')
 		if err != nil {
-			fmt.Printf(yellow + "Client [%s] disconnected\n" + yellow, name)
 			return
 		}
 
@@ -51,10 +49,7 @@ func HandleConnection(conn net.Conn) {
 			mu.Unlock()
 			Broadcast(clientColors[conn]+formattedMessage+reset, clientColors[conn], conn)
 		} else {
-			conn.Write([]byte(red + "Error: The message you provided is invalid.\n" +
-				"1. Message cannot be empty.\n" +
-				"2. Message contains invalid characters. Please ensure it only includes allowed characters.\n" +
-				"3. Message must be less than 100 characters long.\n" + reset))
+			conn.Write([]byte(ErrorMessage))
 		}
 	}
 }

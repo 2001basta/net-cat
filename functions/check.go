@@ -7,24 +7,17 @@ import (
 )
 
 func CheckName(conn net.Conn) (string, error) {
-	nameReader := bufio.NewReader(conn)
-	name, err := nameReader.ReadString('\n')
+	name, err := bufio.NewReader(conn).ReadString('\n')
 	if err != nil {
 		return "", err
 	}
 	name = strings.TrimSpace(name)
 
 	for name == "" || !CheckInput([]byte(name)) || len(name) >= 20 {
-		conn.Write([]byte(red + "Error: The name you provided is invalid.\n" +
-			"1. Name cannot be empty.\n" +
-			"2. Name contains invalid characters. Please ensure it only includes allowed characters.\n" +
-			"3. Name must be less than 20 characters long.\n" +
-			"Please reconnect and provide a valid name according to these rules.\n" + reset))
-
+		conn.Write([]byte(ErrorName))
 		conn.Write([]byte("[ENTER YOUR NAME]: "))
 
-		nameReader := bufio.NewReader(conn)
-		name, err = nameReader.ReadString('\n')
+		name, err = bufio.NewReader(conn).ReadString('\n')
 		if err != nil {
 			return "", err
 		}

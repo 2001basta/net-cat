@@ -21,6 +21,17 @@ const (
 	brightYellow  = "\033[93m"
 	brightBlue    = "\033[94m"
 	brightMagenta = "\033[95m"
+
+	ErrorName = red + "Error: The name you provided is invalid.\n" +
+		"1. Name cannot be empty.\n" +
+		"2. Name contains invalid characters. Please ensure it only includes allowed characters.\n" +
+		"3. Name must be less than 20 characters long.\n" +
+		"Please reconnect and provide a valid name according to these rules.\n" + reset
+
+	ErrorMessage = red + "Error: The message you provided is invalid.\n" +
+		"1. Message cannot be empty.\n" +
+		"2. Message contains invalid characters. Please ensure it only includes allowed characters.\n" +
+		"3. Message must be less than 200 characters long.\n" + reset
 )
 
 // List of colors for clients
@@ -30,6 +41,7 @@ var colors = []string{
 }
 
 var (
+	DefaultPort  = "8989"
 	mu           sync.Mutex
 	clients      = make(map[net.Conn]string)
 	clientColors = make(map[net.Conn]string)

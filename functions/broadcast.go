@@ -2,7 +2,6 @@ package netcat
 
 import (
 	"fmt"
-	"log"
 	"net"
 	"time"
 )
@@ -11,13 +10,9 @@ func Broadcast(message, color string, sender net.Conn) {
 	mu.Lock()
 	defer mu.Unlock()
 
-	for conn := range clients {
-		if conn != sender {
-			conn.Write([]byte(color + "\n" + message + reset))
-		}
-	}
 	for conn, name := range clients {
 		if conn != sender {
+			conn.Write([]byte(color + "\n" + message + reset))
 			forma := fmt.Sprintf("[%s][%s]: ", time.Now().Format("2006-01-02 15:04:05"), name)
 			conn.Write([]byte(forma))
 		}
@@ -25,10 +20,12 @@ func Broadcast(message, color string, sender net.Conn) {
 }
 
 func SendAllMessages(message []string, conn net.Conn) {
+	mu.Lock()
+	defer mu.Unlock()
 	for _, msg := range messages {
 		_, err := conn.Write([]byte(msg))
 		if err != nil {
-			log.Printf("Failed to write to connection: %v", err)
+			return
 		}
 	}
 	conn.Write([]byte("You joined the chat...\n"))
