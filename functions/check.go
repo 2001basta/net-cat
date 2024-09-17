@@ -28,7 +28,7 @@ func CheckName(conn net.Conn) (string, error) {
 
 func CheckInput(s []byte) bool {
 	for _, c := range s {
-		if !(c >= 32 && c <= 126) && !(c >= 128 && c <= 254) {
+		if !(c >= 32 && c <= 254) {
 			return false
 		}
 	}
