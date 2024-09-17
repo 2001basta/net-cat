@@ -8,6 +8,7 @@ import (
 func StartServer(port string) {
 	listener, err := net.Listen("tcp", ":"+port)
 	if err != nil {
+		fmt.Println(err)
 		return
 	}
 	defer listener.Close()
