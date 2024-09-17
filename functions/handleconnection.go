@@ -29,13 +29,15 @@ func HandleConnection(conn net.Conn) {
 	clients[conn] = name
 	clientColors[conn] = color
 	mu.Unlock()
-
 	Broadcast(name+" has joined the chat...\n", color, conn)
+	
 	SendAllMessages(messages, conn)
-
+	
 	for {
+		mu.Lock()
 		forma := fmt.Sprintf("[%s][%s]: ", time.Now().Format("2006-01-02 15:04:05"), name)
 		conn.Write([]byte(forma))
+		mu.Unlock()
 		message, err := bufio.NewReader(conn).ReadString('\n')
 		if err != nil {
 			return
