@@ -29,8 +29,8 @@ func HandleConnection(conn net.Conn) {
 	clients[conn] = name
 	clientColors[conn] = color
 	mu.Unlock()
-	Broadcast(name+" has joined the chat...\n", color, conn)
 	
+	Broadcast(name+" has joined the chat...\n", color, conn)
 	SendAllMessages(messages, conn)
 	
 	for {

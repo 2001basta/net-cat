@@ -33,8 +33,8 @@ const (
 
 // List of colors for clients
 var colors = []string{
-	green, yellow, /*blue, magenta, cyan,
-	gray, brightGreen, brightYellow, brightBlue, brightMagenta,*/
+	green, yellow, blue, magenta, cyan,
+	gray, brightGreen, brightYellow, brightBlue, brightMagenta,
 }
 
 var (
